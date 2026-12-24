@@ -1,17 +1,18 @@
-# Home Assistant App: Grafana Mimir
+[![App Release](https://img.shields.io/github/v/release/mastertomspirit/ha_apps_spiritscorp?filter=mimir-%2A&display_name=tag&style=plastic&logo=github&label=App&color=blue)](https://github.com/mastertomspirit/ha_apps_spiritscorp/releases?q=mimir-)
+[![Mimir App Version](https://img.shields.io/badge/Mimir%20App%20Version-v3.2.7-orange?style=plastic&logo=grafana)](https://grafana.com/oss/mimir/)
+[![Mimir Latest Release](https://img.shields.io/github/v/release/grafana/mimir?display_name=release&style=plastic&logo=github&label=Mimir%20Latest%20Release&color=orange)](https://github.com/grafana/mimir/releases/latest)
 
-[![GitHub Release](https://img.shields.io/github/v/release/mastertomspirit/ha_apps_spiritscorp?style=plastic&logo=github&label=Release&color=blue)](https://github.com/mastertomspirit/ha_apps_spiritscorp/releases)
-[![Grafana Mimir Core](https://img.shields.io/badge/Mimir-v3.2.5-orange?style=plastic&logo=grafana)](https://grafana.com/oss/mimir/)
-[![CI Build Status](https://img.shields.io/github/actions/workflow/status/mastertomspirit/ha_apps_spiritscorp/ci.yaml?branch=main&style=plastic&logo=githubactions&label=Build)](https://github.com/mastertomspirit/ha_apps_spiritscorp/actions/workflows/ci.yaml)
-
-[![Architecture](https://img.shields.io/badge/Arch-aarch64%20%7C%20amd64-green.svg?style=plastic)](https://github.com/mastertomspirit/ha_apps_spiritscorp)
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-purple.svg?style=plastic)](https://www.gnu.org/licenses/gpl-3.0)
+[![Home Assistant App](https://img.shields.io/badge/Base%20Image-Alpine%20Linux-41BDF5?style=plastic&logo=homeassistant)](https://www.home-assistant.io/)
 [![Home Assistant Ingress](https://img.shields.io/badge/Ingress-Ready-brightgreen.svg?style=plastic&logo=homeassistant)](https://www.home-assistant.io/)
+[![CI Build Status](https://img.shields.io/github/actions/workflow/status/mastertomspirit/ha_apps_spiritscorp/ci.yaml?branch=main&style=plastic&logo=githubactions&label=Build)](https://github.com/mastertomspirit/ha_apps_spiritscorp/actions/workflows/ci.yaml)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-purple.svg?style=plastic)](https://www.gnu.org/licenses/gpl-3.0)
 
 <br>
 
-[![README - Deutsch](https://img.shields.io/badge/README-Deutsch_🇩🇪-blue?style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/README_de.md)
-<-----------------------------------> [![README - English](https://img.shields.io/badge/English_🇬🇧-README-grey?labelColor=red&style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/README.md)
+[![README - Deutsch](https://img.shields.io/badge/README-Deutsch_🇩🇪-blue?style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/mimir/README_de.md)
+<-----------------------------------> [![README - English](https://img.shields.io/badge/English_🇬🇧-README-grey?labelColor=red&style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/mimir/README.md)
+
+# Home Assistant App: Grafana Mimir
 
 <br>
 
@@ -28,7 +29,7 @@ Home Assistant erzeugt kontinuierlich wertvolle Sensor-, Zustands- und Energieda
 **Grafana Mimir** löst dieses Problem grundlegend:
 - **Echte Langzeitspeicherung**: Jahre an historischen Daten bei minimalem Speicherbedarf dank TSDB-Blockkompression.
 - **PromQL**: Abfragen von Jahresverläufen in Grafana beantwortet Mimir in Millisekunden.
-- **Prometheus Remote-Write Ingestion**: Home Assistant stellt seine Metriken über den `/api/prometheus`-Endpunkt bereit, von wo aus ein Collector (wie Grafana Alloy, Prometheus Agent oder vmagent) sie per Scrape ausliest und via HTTP Remote-Write an Mimir überträgt. Passende Add-ons für den Collector-Betrieb findest du im [SpechtLabs Repository](https://github.com/SpechtLabs/homeassistant-addons).
+- **Prometheus Remote-Write Ingestion**: Home Assistant stellt seine Metriken über den `/api/prometheus`-Endpunkt bereit, von wo aus ein Collector (wie Grafana Alloy, Prometheus Agent oder vmagent) sie per Scrape ausliest und via HTTP Remote-Write an Mimir überträgt.
 - **Leichtgewichtige Monolith-Architektur**: Betreibt Proxy, Distributor, Ingester, Querier und Compactor ressourcenschonend sowie stabil in einem einzelnen Container – optimiert für Single-Node-Setups auf lokalem Speicher oder Object-Storage (S3 / MinIO).
 
 ---
@@ -89,7 +90,7 @@ Home Assistant erzeugt kontinuierlich wertvolle Sensor-, Zustands- und Energieda
 2. **Add-on installieren**: Suche nach **Grafana Mimir Observability** und klicke auf *Installieren*.
 3. **Starten & Ingress öffnen**: Starte die App und öffne die Web-Benutzeroberfläche über die Seitenleiste.
 4. **Detaillierte Konfiguration**: Alle Optionen, Home Assistant YAML-Snippets und Grafana-Einstellungen findest du in der Dokumentation: \
-   👉 **[Detaillierte Dokumentation & Konfiguration (DOCS.md)](DOCS.md)** \
+   👉 **Detaillierte Dokumentation & Konfiguration [(Github DOCS_de.md)](https://github.com/mastertomspirit/ha_apps_spiritscorp/mimir/DOCS_de.md)** \
     *(oder klicke oben in Home Assistant auf den Tab* **Dokumentation** *)*
 
 ---

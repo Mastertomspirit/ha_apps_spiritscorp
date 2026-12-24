@@ -31,6 +31,10 @@ jobs:
       - name: "Install yamllint & pyyaml"
         run: pip install pyyaml yamllint
 
+      - name: "Lint Mimir YAML files"
+        run: |
+          yamllint mimir/config.yaml mimir/translations/
+
       - name: "Run ShellCheck on test scripts"
         run: |
           find mimir -type f -name "*.sh" -exec shellcheck -x {} +
