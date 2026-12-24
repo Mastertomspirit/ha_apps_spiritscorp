@@ -1,0 +1,74 @@
+# Local CI validation environments for the Grafana Mimir Home Assistant app.
+# Provides two isolated targets to run yamllint, shellcheck, and the validation
+# suite (mimir/tests/validate.sh) without installing Python or lint tools on
+# the host:
+#   - validate-mimir-ha: Mirrors the app runtime (HA Debian Trixie base, mawk,
+#     and Debian-packaged tools).
+#   - validate-mimir-gh: Mirrors GitHub Actions ubuntu-latest (gawk and PyPI
+#     packages installed in an isolated venv).
+#
+# Usage (from mimir/):
+#   docker compose run --rm --build validate-mimir-ha
+#   docker compose run --rm --build validate-mimir-gh
+#   docker compose run --rm validate-mimir-ha
+#   docker compose run --rm validate-mimir-gh
+#   docker compose run --rm validate-mimir-ha nginx -t -c /etc/nginx/nginx.conf
+#
+# Mount layout:
+#   - Repository root is mounted read-only so shellcheck (-x) resolves
+#     repo-relative source directives and yamllint picks up .yamllint.yml.
+#   - Selected rootfs paths are mounted to their runtime locations under /
+#     for direct source resolution and nginx config checks without masking
+#     container system directories.
+
+x-mimir-validate-common: &mimir-validate-common
+  working_dir: /ha
+  volumes:
+    - ../:/ha:ro
+    - ./rootfs/run.sh:/run.sh:ro
+    - ./rootfs/etc/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    - ./rootfs/usr/local/bin/mimir-healthcheck:/usr/local/bin/mimir-healthcheck:ro
+    - ./rootfs/usr/local/lib/mimir:/usr/local/lib/mimir:ro
+    - ./rootfs/var/www/mimir-ui:/var/www/mimir-ui:ro
+  command:
+    - bash
+    - -c
+    - |
+      set -Eeuo pipefail
+      echo "=== $$(. /etc/os-release && echo "$$PRETTY_NAME") | awk=$$(readlink -f "$$(command -v awk)") | $$(yamllint --version) | $$(python3 --version) ==="
+      yamllint mimir/config.yaml mimir/translations/
+      find mimir -type f -name "*.sh" -exec shellcheck -x {} +
+      bash mimir/tests/validate.sh
+
+services:
+  validate-mimir-ha:
+    <<: *mimir-validate-common
+    hostname: mimir-validate-ha
+    container_name: mimir-validate-ha
+    image: mimir-validate-ha:latest
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM ghcr.io/home-assistant/base-debian:trixie-2026.11.1
+        # Keep Debian defaults (mawk) and Debian-packaged tools to match the app runtime.
+        RUN apt-get update && apt-get install -y --no-install-recommends \
+            bash ca-certificates curl jq nginx openssl shellcheck python3 python3-yaml yamllint \
+            && rm -rf /var/lib/apt/lists/*
+
+  validate-mimir-gh:
+    <<: *mimir-validate-common
+    hostname: mimir-validate-gh
+    container_name: mimir-validate-gh
+    image: mimir-validate-gh:latest
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM ubuntu:latest
+        # Installing gawk switches /usr/bin/awk to GNU Awk to match GitHub Actions ubuntu-latest.
+        RUN apt-get update && apt-get install -y --no-install-recommends \
+            bash ca-certificates curl gawk jq nginx openssl shellcheck python3 python3-venv \
+            && rm -rf /var/lib/apt/lists/*
+        # Install PyPI versions of pyyaml/yamllint in an isolated venv (PEP 668 compliant, matching CI pip).
+        RUN python3 -m venv /opt/venv \
+            && /opt/venv/bin/pip install --no-cache-dir pyyaml yamllint
+        ENV PATH="/opt/venv/bin:$${PATH}"
