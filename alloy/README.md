@@ -1,21 +1,22 @@
-# Home Assistant App: Grafana Alloy
+[![App Release](https://img.shields.io/github/v/release/mastertomspirit/ha_apps_spiritscorp?filter=alloy-%2A&display_name=tag&style=plastic&logo=github&label=App&color=blue)](https://github.com/mastertomspirit/ha_apps_spiritscorp/releases?q=alloy-)
+[![Alloy App Version](https://img.shields.io/badge/Alloy%20App%20Version-v1.23.0-orange?style=plastic&logo=grafana)](https://grafana.com/oss/alloy/)
+[![Alloy Latest Release](https://img.shields.io/github/v/release/grafana/alloy?display_name=tag&style=plastic&logo=github&label=Alloy%20Latest%20Release&color=orange)](https://github.com/grafana/alloy/releases/latest)
 
-[![GitHub Release](https://img.shields.io/badge/Release-v0.7.0-blue?style=plastic&logo=github)](https://github.com/mastertomspirit/ha_apps_spiritscorp/releases?q=alloy-)
-[![Grafana Alloy Core](https://img.shields.io/badge/Alloy_Core-v1.23.0-orange?style=plastic&logo=grafana)](https://grafana.com/oss/alloy/)
-[![Grafana Alloy Latest Release](https://img.shields.io/github/v/release/grafana/alloy?style=plastic&logo=github&label=Alloy_Latest&color=orange)](https://github.com/grafana/alloy/releases/latest)
-
+[![Home Assistant App](https://img.shields.io/badge/Base%20Image-Debian%20Trixie-41BDF5?style=plastic&logo=homeassistant)](https://www.home-assistant.io/)
 [![Home Assistant Ingress](https://img.shields.io/badge/Ingress-Ready-brightgreen.svg?style=plastic&logo=homeassistant)](https://www.home-assistant.io/)
 [![CI Build Status](https://img.shields.io/github/actions/workflow/status/mastertomspirit/ha_apps_spiritscorp/ci.yaml?branch=main&style=plastic&logo=githubactions&label=Build)](https://github.com/mastertomspirit/ha_apps_spiritscorp/actions/workflows/ci.yaml)
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-purple.svg?style=plastic)](https://www.gnu.org/licenses/gpl-3.0)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-purple.svg?style=plastic)](https://www.gnu.org/licenses/gpl-3.0)
 
 <br>
+
+[![README - Deutsch](https://img.shields.io/badge/README-Deutsch_🇩🇪-red?style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/mimir/README_de.md)
+<-----------------------------------> [![README - English](https://img.shields.io/badge/English_🇬🇧-README-grey?labelColor=blue&style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/mimir/README.md)
+
+# Home Assistant App: Grafana Alloy
 
 <p align="center">
   <img src="logo.png" alt="Grafana Alloy" width="250" />
 </p>
-
-[![README - Deutsch](https://img.shields.io/badge/README-Deutsch_🇩🇪-red?style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/mimir/README_de.md)
-<-----------------------------------> [![README - English](https://img.shields.io/badge/English_🇬🇧-README-grey?labelColor=blue&style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/mimir/README.md)
 
 <br>
 
