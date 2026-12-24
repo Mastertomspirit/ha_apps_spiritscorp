@@ -1,0 +1,73 @@
+declare "map_level_5_debug_pipeline" {
+    argument "forward_to" {optional      = false}
+    export "receiver"     { value        = loki.process.map_level_5_debug.receiver }
+
+	// ######################
+	// --- MAP LEVEL
+	// ######################
+	// -- MATCHT AUF ERKANNTE ZAHLEN ---
+	loki.process "map_level_5_debug" {
+		forward_to                       = [argument.forward_to.value]
+		stage.match {
+			selector                     = "{opCodeText=\"5\"}"
+			stage.static_labels { values = { "level" = "debug" }  }
+		} 
+		stage.match {
+			selector                     = "{opCodeText=\"4\"}"
+			stage.static_labels { values = { "level" = "info" }  }
+		} 
+		stage.match {
+			selector                     = "{opCodeText=\"3\"}"
+			stage.static_labels { values = { "level" = "warn" }  }
+		} 
+		stage.match {
+			selector                     = "{opCodeText=\"2\"}"
+			stage.static_labels { values = { "level" = "error" }  }
+		} 
+		stage.match {
+			selector                     = "{opCodeText=\"1\"}"
+			stage.static_labels { values = { "level" = "fatal" }  }
+		} 
+		stage.match {
+			selector                     = "{opCodeText=\"0\"}"
+			stage.static_labels { values = { "level" = "security" }  }
+		} 
+	}
+}
+
+declare "map_level_0_debug_pipeline"{
+    argument "forward_to" {optional      = false}
+    export "receiver"     { value        = loki.process.map_level_0_debug.receiver }
+
+	// ######################
+	// --- MAP LEVEL
+	// ######################
+	// -- MATCHT AUF ERKANNTE ZAHLEN ---
+	loki.process "map_level_0_debug" {
+		forward_to                       = [ argument.forward_to.value ]
+		stage.match {
+			selector                     = "{level=\"0\"}"
+			stage.static_labels { values = { "level" = "debug" }  }
+		} 
+		stage.match {
+			selector                      = "{level=\"1\"}"
+			stage.static_labels { values = { "level" = "info" }  }
+		}  
+		stage.match {
+			selector                     = "{level=\"2\"}"
+			stage.static_labels { values = { "level" = "warn" }  }
+		} 
+		stage.match {
+			selector                     = "{level=\"3\"}"
+			stage.static_labels { values = { "level" = "error" }  }
+		} 
+		stage.match {
+			selector                     = "{level=\"4\"}"
+			stage.static_labels { values = { "level" = "fatal" }  }
+		} 
+		stage.match {
+			selector                     = "{level=\"5\"}"
+			stage.static_labels { values = { "level" = "security" }  }
+		}
+	}
+}
