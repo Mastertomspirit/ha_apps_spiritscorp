@@ -1,5 +1,10 @@
 #! /usr/bin/env bash
 
+# Copyright (C) 2026 TheSpirit@Spiritscorp
+#
+# This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
 # shellcheck disable=SC2120
 test_validate_nginx_complete_setup() {
     local nginx_script="${1:-mimir/rootfs/usr/local/lib/mimir/nginx.sh}"

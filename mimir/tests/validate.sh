@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
+
+# Copyright (C) 2026 TheSpirit@Spiritscorp
+#
+# This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
 # =====================================================================
 # SpiritsCorp Mimir Home Assistant Add-on Test Suite
 # Repository: https://github.com/mastertomspirit/ha_apps_spiritscorp
-# Target: Grafana Mimir v3.2.1 | Add-on v1.0.0 | License: GPL-3.0
 # =====================================================================
 set -euo pipefail
 

@@ -20,6 +20,8 @@ panel_title: "Mimir Metrics"
 # Mimir Network Ports
 ports:
   "9009/tcp": 9009
+ports_description:
+  "9009/tcp": "Grafana Mimir HTTP API, PromQL queries, and Prometheus Remote-Write"
 
 # Host Filesystem mappings
 # Note: /data is the default persistent storage volume provided automatically by Supervisor.
@@ -56,9 +58,10 @@ schema:
   tls_enabled: bool?
   certfile: str?
   keyfile: str?
-#  TODO: Implement mTLS in nginx 
-#  client_ca_file: str?
-#  require_client_auth: bool?
+
+  # TODO: Implement mTLS in nginx
+  # client_ca_file: str?
+  # require_client_auth: bool?
   max_global_series_per_user: int?
   ingestion_rate_mb: int?
   ingestion_burst_size_mb: int?
