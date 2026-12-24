@@ -1,0 +1,111 @@
+# Local CI validation environments for the Grafana Alloy Home Assistant app.
+# Provides two isolated targets to run yamllint, shellcheck, and the full
+# validation suite (alloy/tests/validate.sh) without installing Python, lint
+# tools, or the Alloy binary on the host:
+#   - validate-alloy-ha: Mirrors the app runtime (HA Debian Trixie base, mawk,
+#     and Debian-packaged tools).
+#   - validate-alloy-gh: Mirrors GitHub Actions ubuntu-latest (gawk and PyPI
+#     packages installed in an isolated venv).
+#
+# Usage (from alloy/):
+#   docker compose run --rm --build validate-alloy-ha
+#   docker compose run --rm --build validate-alloy-gh
+#   docker compose run --rm validate-alloy-ha
+#   docker compose run --rm validate-alloy-gh
+#   docker compose run --rm validate-alloy-ha nginx -t -c /etc/nginx/alloy-ingress.conf
+#
+# Mount layout:
+#   - Repository root is mounted read-only so shellcheck (-x) resolves
+#     repo-relative source directives and yamllint picks up .yamllint.yml.
+#   - Selected rootfs paths are mounted to their runtime locations under /
+#     for direct source resolution and nginx config checks without masking
+#     container system directories.
+#
+# Both images read ALLOY_VERSION from alloy/Dockerfile and install the matching
+# upstream release binary after SHA256 verification.
+
+x-alloy-validate-common: &alloy-validate-common
+  working_dir: /ha
+  volumes:
+    - ../:/ha:ro
+    - ./rootfs/run.sh:/run.sh:ro
+    - ./rootfs/usr/local/lib/alloy:/usr/local/lib/alloy:ro
+    - ./rootfs/etc/nginx/alloy-ingress.conf:/etc/nginx/alloy-ingress.conf:ro
+  environment:
+    ALLOY_BIN: /usr/local/bin/alloy
+  command:
+    - bash
+    - -c
+    - |
+      set -Eeuo pipefail
+      echo "=== $$(. /etc/os-release && echo "$$PRETTY_NAME") | awk=$$(readlink -f "$$(command -v awk)") | $$(yamllint --version) | $$(python3 --version) ==="
+      yamllint alloy/config.yaml alloy/translations/
+      find alloy -type f -name "*.sh" -exec shellcheck -x {} +
+      bash alloy/tests/validate.sh alloy
+
+services:
+  validate-alloy-ha:
+    <<: *alloy-validate-common
+    hostname: alloy-validate-ha
+    container_name: alloy-validate-ha
+    image: alloy-validate-ha:latest
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM ghcr.io/home-assistant/base-debian:trixie-2026.11.1
+        # Keep Debian defaults (mawk) and Debian-packaged tools to match the app runtime.
+        RUN apt-get update && apt-get install -y --no-install-recommends \
+            bash ca-certificates curl jq nginx openssl shellcheck unzip python3 python3-yaml yamllint \
+            && rm -rf /var/lib/apt/lists/*
+        SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
+        # Download and SHA256-verify the exact ALLOY_VERSION pinned in alloy/Dockerfile.
+        COPY Dockerfile /tmp/app.Dockerfile
+        RUN ALLOY_VERSION="$$(sed -nE 's/^ARG[[:space:]]+ALLOY_VERSION="?([^"[:space:]]+)"?.*$$/\1/p' /tmp/app.Dockerfile | head -n 1)" \
+            && test -n "$${ALLOY_VERSION}" \
+            && ARCH="$$(dpkg --print-architecture)" \
+            && ARCHIVE="alloy-linux-$${ARCH}.zip" \
+            && BASE_URL="https://github.com/grafana/alloy/releases/download/v$${ALLOY_VERSION}" \
+            && curl -fsSL "$${BASE_URL}/$${ARCHIVE}" -o "/tmp/$${ARCHIVE}" \
+            && curl -fsSL "$${BASE_URL}/SHA256SUMS" -o /tmp/SHA256SUMS \
+            && EXPECTED_SHA="$$(awk -v f="$${ARCHIVE}" '{name=$$2; sub(/^(\*|\.\/)/, "", name); if (name == f) {print $$1; found=1}} END {if (!found) exit 1}' /tmp/SHA256SUMS)" \
+            && ACTUAL_SHA="$$(sha256sum "/tmp/$${ARCHIVE}" | awk '{print $$1}')" \
+            && test -n "$${EXPECTED_SHA}" && test "$${EXPECTED_SHA}" = "$${ACTUAL_SHA}" \
+            && unzip -q -o "/tmp/$${ARCHIVE}" -d /tmp/alloy-extract \
+            && mv "/tmp/alloy-extract/alloy-linux-$${ARCH}" /usr/local/bin/alloy \
+            && chmod +x /usr/local/bin/alloy \
+            && rm -rf "/tmp/$${ARCHIVE}" /tmp/SHA256SUMS /tmp/alloy-extract /tmp/app.Dockerfile
+
+  validate-alloy-gh:
+    <<: *alloy-validate-common
+    hostname: alloy-validate-gh
+    container_name: alloy-validate-gh
+    image: alloy-validate-gh:latest
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM ubuntu:latest
+        # Installing gawk switches /usr/bin/awk to GNU Awk to match GitHub Actions ubuntu-latest.
+        RUN apt-get update && apt-get install -y --no-install-recommends \
+            bash ca-certificates curl gawk jq nginx openssl shellcheck unzip python3 python3-venv \
+            && rm -rf /var/lib/apt/lists/*
+        # Install PyPI versions of pyyaml/yamllint in an isolated venv (PEP 668 compliant, matching CI pip).
+        RUN python3 -m venv /opt/venv \
+            && /opt/venv/bin/pip install --no-cache-dir pyyaml yamllint
+        ENV PATH="/opt/venv/bin:$${PATH}"
+        SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
+        # Download and SHA256-verify the exact ALLOY_VERSION pinned in alloy/Dockerfile.
+        COPY Dockerfile /tmp/app.Dockerfile
+        RUN ALLOY_VERSION="$$(sed -nE 's/^ARG[[:space:]]+ALLOY_VERSION="?([^"[:space:]]+)"?.*$$/\1/p' /tmp/app.Dockerfile | head -n 1)" \
+            && test -n "$${ALLOY_VERSION}" \
+            && ARCH="$$(dpkg --print-architecture)" \
+            && ARCHIVE="alloy-linux-$${ARCH}.zip" \
+            && BASE_URL="https://github.com/grafana/alloy/releases/download/v$${ALLOY_VERSION}" \
+            && curl -fsSL "$${BASE_URL}/$${ARCHIVE}" -o "/tmp/$${ARCHIVE}" \
+            && curl -fsSL "$${BASE_URL}/SHA256SUMS" -o /tmp/SHA256SUMS \
+            && EXPECTED_SHA="$$(awk -v f="$${ARCHIVE}" '{name=$$2; sub(/^(\*|\.\/)/, "", name); if (name == f) {print $$1; found=1}} END {if (!found) exit 1}' /tmp/SHA256SUMS)" \
+            && ACTUAL_SHA="$$(sha256sum "/tmp/$${ARCHIVE}" | awk '{print $$1}')" \
+            && test -n "$${EXPECTED_SHA}" && test "$${EXPECTED_SHA}" = "$${ACTUAL_SHA}" \
+            && unzip -q -o "/tmp/$${ARCHIVE}" -d /tmp/alloy-extract \
+            && mv "/tmp/alloy-extract/alloy-linux-$${ARCH}" /usr/local/bin/alloy \
+            && chmod +x /usr/local/bin/alloy \
+            && rm -rf "/tmp/$${ARCHIVE}" /tmp/SHA256SUMS /tmp/alloy-extract /tmp/app.Dockerfile

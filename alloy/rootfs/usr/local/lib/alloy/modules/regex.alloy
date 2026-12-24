@@ -1,0 +1,19 @@
+declare "regex_pipeline" {
+    argument "forward_to" { optional = false }
+    export "receiver"     { value    = loki.process.regex_level.receiver }
+
+    // ######################
+    // --- REGEX LEVEL
+    // ######################
+    // Sucht nach: " info ", "info:", "info=", "status debug ", etc.
+    loki.process "regex_level" {
+        forward_to                   = [ argument.forward_to.value ]
+        stage.regex {
+            // Erkennt Level, wenn davor oder danach [ :=()[]"] steht
+            expression               = "(?i)(?:[:= .\\(\\[\\\"]|^)(?P<log_level>info|warn|warning|error|err|critical|fatal|fail|failture|debug|notice)(?:[ :.\\)\\]\\\"]|$)"
+        }
+        stage.labels {
+            values                   = { "level" = "log_level" }
+        }
+    }
+}

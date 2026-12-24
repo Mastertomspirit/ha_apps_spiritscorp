@@ -1,0 +1,15 @@
+declare "drop_syslog_pipeline" {
+    argument "forward_to" { optional = false }
+    export "receiver"     { value    = loki.process.drop_syslog.receiver }
+
+  // ###############################
+  // --- DROP LINES
+  // ###############################
+  loki.process "drop_syslog"{
+    forward_to = [ argument.forward_to.value ]
+    stage.drop {
+      expression = ".*mempolicy:\\s+Request\\s+by\\s+'pgrep'\\s+to\\s+set\\s+policy\\s+to\\s+\\d+\\s+ignored.*"
+    }
+
+  }
+}
