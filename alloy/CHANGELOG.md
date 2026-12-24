@@ -1,4 +1,4 @@
-## [0.7.0] - 2026-12-22
+## [0.7.0] - 2026-12-24
 
 ### Added
 - Initial release of the **Grafana Alloy** Home Assistant App.
