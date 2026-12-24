@@ -13,7 +13,7 @@ permissions:
   packages: read
 
 env:
-  MONITORED_FILES: "config.json config.yaml config.yml Dockerfile rootfs"
+  MONITORED_FILES: "config.json config.yaml Dockerfile rootfs"
 
 jobs:
   test_mimir:
@@ -33,16 +33,76 @@ jobs:
 
       - name: "Run ShellCheck on test scripts"
         run: |
-          find . -type f -name "*.sh" -exec shellcheck -x {} +
+          find mimir -type f -name "*.sh" -exec shellcheck -x {} +
 
       - name: "Run App Test Suite"
         run: |
           chmod +x mimir/tests/validate.sh
           mimir/tests/validate.sh
 
+  test_alloy:
+    name: "Validate Alloy App & River Configs"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout Repository"
+        uses: actions/checkout@v7
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: "Install yamllint & pyyaml"
+        run: pip install pyyaml yamllint
+
+      - name: "Lint Alloy YAML files"
+        run: |
+          yamllint alloy/config.yaml alloy/translations/
+
+      - name: "Run ShellCheck on test scripts"
+        run: |
+          find alloy -type f -name "*.sh" -exec shellcheck -x {} +
+
+      - name: "Extract ALLOY_VERSION from Dockerfile"
+        id: alloy_version
+        run: |
+          ALLOY_VERSION="$(sed -nE 's/^ARG[[:space:]]+ALLOY_VERSION="?([^"[:space:]]+)"?.*$/\1/p' alloy/Dockerfile | head -n 1)"
+          if [[ -z "${ALLOY_VERSION}" ]]; then
+            echo "ERROR: Could not extract ALLOY_VERSION from alloy/Dockerfile" >&2
+            exit 1
+          fi
+          echo "Detected ALLOY_VERSION=${ALLOY_VERSION}"
+          echo "version=${ALLOY_VERSION}" >> "${GITHUB_OUTPUT}"
+
+      - name: "Download & verify Grafana Alloy binary"
+        env:
+          ALLOY_VERSION: ${{ steps.alloy_version.outputs.version }}
+        run: |
+          ARCHIVE="alloy-linux-amd64.zip"
+          BASE_URL="https://github.com/grafana/alloy/releases/download/v${ALLOY_VERSION}"
+          mkdir -p /tmp/alloy-bin
+          curl -sSL -f "${BASE_URL}/${ARCHIVE}" -o "/tmp/${ARCHIVE}"
+          EXPECTED_SHA="$(curl -sSL -f "${BASE_URL}/SHA256SUMS" | awk -v f="${ARCHIVE}" '{name=$2; sub(/^(\*|\.\/)/, "", name); if (name == f) {print $1; exit}}')"
+          ACTUAL_SHA="$(sha256sum "/tmp/${ARCHIVE}" | awk '{print $1}')"
+          if [[ -z "${EXPECTED_SHA}" || "${EXPECTED_SHA}" != "${ACTUAL_SHA}" ]]; then
+            echo "ERROR: SHA256 verification failed (expected='${EXPECTED_SHA}', actual='${ACTUAL_SHA}')" >&2
+            exit 1
+          fi
+          unzip -q -o "/tmp/${ARCHIVE}" -d /tmp/alloy-extract
+          mv /tmp/alloy-extract/alloy-linux-amd64 /tmp/alloy-bin/alloy
+          chmod +x /tmp/alloy-bin/alloy
+          rm -rf "/tmp/${ARCHIVE}" /tmp/alloy-extract
+
+      - name: "Run Alloy Test Suite"
+        env:
+          ALLOY_BIN: /tmp/alloy-bin/alloy
+        run: |
+          chmod +x alloy/tests/validate.sh
+          alloy/tests/validate.sh
+
   init:
     name: "Initialize Build"
-    needs: test_mimir
+    needs: [test_mimir, test_alloy]
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.filter.outputs.changed }}

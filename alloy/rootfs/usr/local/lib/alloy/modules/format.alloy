@@ -1,0 +1,28 @@
+declare "format_level_pipeline"{
+	argument "forward_to" { optional = false }
+	export "receiver"     { value    = loki.process.format_level.receiver}
+	
+	// ######################
+	// ## --- Format prozess
+	// ## -- SETZT ALLES AUF KLEIN 
+	// ## -- SETZT WARNING AUF WARN
+	// ######################
+	loki.process "format_level" {
+		forward_to                       = [ argument.forward_to.value ]
+		stage.template {
+			source                   = "level"
+			// Macht alles klein (INFO -> info, Warning -> warning)
+			template                 = "{{ .Value | lower }}"
+		}
+		stage.replace {
+			source                   = "level"
+			// Ersetzt "warning" durch "warn"
+			expression               = "warning"
+			replace                  = "warn"
+		}
+		stage.labels {
+			values                   = { level= "level" }
+		}
+	}
+}
+	

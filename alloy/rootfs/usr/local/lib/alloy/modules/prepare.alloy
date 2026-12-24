@@ -1,0 +1,19 @@
+declare "prepare_all_pipeline" {
+    argument "forward_to" { optional = false }
+    export "receiver"     { value    = loki.process.prepare_all.receiver }
+
+    loki.process "prepare_all" {
+        forward_to                   = [argument.forward_to.value]
+        // Reset Level auf unknown
+        stage.match {
+            selector = "{job!=\"journal\"}"
+            stage.template { 
+                source                   = "level"
+                template                 = "unknown" 
+            }
+            stage.labels { 
+                values                   = { "level" = "level" } 
+            }
+        }
+    }
+}

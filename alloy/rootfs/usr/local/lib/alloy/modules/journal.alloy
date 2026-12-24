@@ -1,0 +1,58 @@
+declare "journal_relabel_pipeline" {
+    export "rules"     { value    = discovery.relabel.journal_relabel.rules }
+
+    // #########################
+    // ## JOURNAL
+    // #########################
+    discovery.relabel "journal_relabel" {
+        targets                      = []
+        rule {
+            source_labels            = ["__journal__systemd_unit"]
+            target_label             = "systemd_unit"
+        }
+        rule {
+            source_labels            = ["__journal_syslog_identifier"]
+            target_label             = "service_name"
+        }
+      // 1. Rule: Setzt service_name auf "audit"
+        rule {
+          source_labels               = ["service_name", "__journal__transport"]
+          regex                       = ";(audit)"
+          target_label                = "service_name"
+          replacement                 = "audit"
+        }
+        rule {
+            source_labels             = ["service_name"]
+            target_label              = "service_name"
+            action                    = "lowercase"
+        }
+        rule {
+          source_labels               = ["service_name"]
+          regex                       = "^audit$"
+          target_label                = "level"
+          replacement                 = "debug"
+        }
+        rule {
+            source_labels            = ["__journal_syslog_facility"]
+            target_label             = "facility"
+        }
+        rule {
+            source_labels            = ["__journal_unit"]
+            target_label             = "unit"
+        }
+        rule {
+            source_labels            = ["__journal__pid"]
+            target_label             = "pid"
+        }
+        rule {
+            source_labels            = ["__journal_priority_keyword"]
+            regex                    = "^(.+)$"
+            target_label             = "level"
+            replacement              = "$1"
+        }
+        rule {
+            source_labels            = ["__journal_priority"]
+            target_label             = "priority"
+        }
+    }
+}

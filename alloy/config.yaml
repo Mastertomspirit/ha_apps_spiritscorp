@@ -1,0 +1,101 @@
+# Home Assistant App Configuration
+# Built for network.spiritscorp / ha_apps_spiritscorp
+name: "Grafana Alloy"
+version: "0.7.0"
+slug: "alloy"
+description: "Grafana Alloy: metrics, logs, and traces (Mimir/Loki/Tempo)."
+url: "https://github.com/mastertomspirit/ha_apps_spiritscorp/tree/main/alloy"
+arch:
+  - aarch64
+  - amd64
+image: "ghcr.io/mastertomspirit/ha-spiritscorp-alloy"
+timeout: 60
+
+# Enable Home Assistant Core API (/api/prometheus), systemd journald log collection, and udev metadata (diskstats)
+homeassistant_api: true
+journald: true
+udev: true
+init: false
+
+# Direct Ingress integration to Grafana Alloy native Web UI (Port 12345)
+ingress: true
+ingress_port: 12345
+panel_icon: "mdi:transit-connection-variant"
+panel_title: "Alloy"
+
+# Optional network ports (Ingress works without opening ports on the host)
+ports:
+  4317/tcp: null
+  4318/tcp: null
+ports_description:
+  4317/tcp: "OTLP/gRPC traces receiver (only used when tempo_endpoint is set)"
+  4318/tcp: "OTLP/HTTP traces receiver (only used when tempo_endpoint is set)"
+
+# Host Filesystem mappings
+# /data is provided automatically by Supervisor for persistent WAL/position state.
+# homeassistant_config:ro allows reading optional custom River files (/homeassistant/config.alloy).
+map:
+  - type: homeassistant_config
+    path: /homeassistant
+    read_only: true
+  - type: app_config
+    path: /config
+    read_only: false
+  - type: ssl
+    read_only: true
+
+# Default Options (kept minimal to avoid cluttering the Home Assistant UI)
+options:
+  instance_name: "homeassistant"
+  log_level: "warn"
+  scrape_interval: "30s"
+  ha_metrics_enabled: true
+  unix_metrics_enabled: true
+  custom_config: false
+
+# Options Schema validation
+schema:
+  log_level: list(debug|info|warn|error)
+  custom_config: bool
+  custom_config_file: str?
+  instance_name: str
+  scrape_interval: match(^[0-9]+(s|m|h)$)
+  ha_metrics_enabled: bool
+  unix_metrics_enabled: bool
+  enable_reporting: bool?
+  live_debugging: bool?
+  tenant_id: str?
+
+  mimir_endpoint: url?
+  mimir_username: str?
+  mimir_password: password?
+  mimir_bearer_token: password?
+  mimir_cafile: str?
+  mimir_certfile: str?
+  mimir_keyfile: str?
+  mimir_insecure_skip_verify: bool?
+
+  loki_endpoint: url?
+  loki_username: str?
+  loki_password: password?
+  loki_bearer_token: password?
+  loki_cafile: str?
+  loki_certfile: str?
+  loki_keyfile: str?
+  loki_insecure_skip_verify: bool?
+
+  tempo_endpoint: str?
+  tempo_protocol: list(otlp|https)?
+  tempo_username: str?
+  tempo_password: password?
+  tempo_bearer_token: password?
+  tempo_cafile: str?
+  tempo_certfile: str?
+  tempo_keyfile: str?
+  tempo_receiver_cafile: str?
+  tempo_receiver_certfile: str?
+  tempo_receiver_keyfile: str?
+  tempo_receiver_htpasswd: password?
+  tempo_receiver_bearer_token: password?
+  tempo_insecure: bool?
+  tempo_insecure_skip_verify: bool?
