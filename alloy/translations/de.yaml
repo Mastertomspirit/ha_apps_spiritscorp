@@ -1,0 +1,133 @@
+# Home Assistant UI Translation - Deutsch (de.yaml)
+network:
+  4317/tcp: "OpenTelemetry OTLP-gRPC-Empfänger für Traces (Standard: 4317)"
+  4318/tcp: "OpenTelemetry OTLP-HTTP-Empfänger für Traces (Standard: 4318)"
+configuration:
+  instance_name:
+    name: "Instanzname"
+    description: "Wert für das Label 'instance' in Metriken und Logs."
+  log_level:
+    name: "Protokollierungsgrad (Log Level)"
+    description: "Ausführlichkeit der Protokollmeldungen (Standard: warn)."
+  scrape_interval:
+    name: "Scrape-Intervall"
+    description: "Metrik-Intervall, z. B. 15s, 60s, 5m (Standard: 30s)."
+
+  custom_config:
+    name: "Eigene Konfiguration"
+    description: "Eigene Datei statt generierter Config (Standard: false)."
+  custom_config_file:
+    name: "Eigene Konfigurationsdatei"
+    description: "Dateiname unter /homeassistant/alloy/ oder absoluter Pfad."
+
+  ha_metrics_enabled:
+    name: "Home-Assistant-Metriken"
+    description: "HA-Core-Metriken über den Supervisor (Standard: true)."
+  unix_metrics_enabled:
+    name: "Host-Metriken (Unix)"
+    description: "Host-Metriken via node_exporter (Standard: true)."
+  enable_reporting:
+    name: "Nutzungs-Reporting"
+    description: "Anonyme Nutzungsstatistiken senden (Standard: false)."
+  live_debugging:
+    name: "Live-Debugging"
+    description: "Live-Debugging-Endpunkt in Alloy-UI (Standard: false)."
+  tenant_id:
+    name: "Tenant-ID"
+    description: "Tenant-ID für Mimir, Loki, Tempo."
+
+  mimir_endpoint:
+    name: "Mimir-Endpunkt"
+    description: "Remote-Write-URL für Grafana Mimir. Leer deaktiviert Mimir."
+  mimir_username:
+    name: "Mimir-Benutzername"
+    description: "Benutzername für Basic-Auth bei Mimir."
+  mimir_password:
+    name: "Mimir-Passwort"
+    description: "Passwort für Basic-Auth bei Mimir."
+  mimir_bearer_token:
+    name: "Mimir Bearer-Token"
+    description: "Bearer-Token für Mimir (nicht mit Basic Auth)."
+  mimir_cafile:
+    name: "Mimir-CA-Zertifikat"
+    description: "Pfad zur CA-Zertifikatsdatei für Mimir."
+  mimir_certfile:
+    name: "Mimir-Client-Zertifikat"
+    description: "Pfad zum mTLS-Client-Zertifikat für Mimir."
+  mimir_keyfile:
+    name: "Mimir-Client-Schlüssel"
+    description: "Pfad zum privaten mTLS-Client-Schlüssel für Mimir."
+  mimir_insecure_skip_verify:
+    name: "Mimir TLS-Prüfung überspringen"
+    description: "Serverzertifikat nicht prüfen (Standard: false)."
+
+  loki_endpoint:
+    name: "Loki-Endpunkt"
+    description: "Push-URL für Grafana Loki. Leer deaktiviert Loki."
+  loki_username:
+    name: "Loki-Benutzername"
+    description: "Benutzername für Basic-Auth bei Loki."
+  loki_password:
+    name: "Loki-Passwort"
+    description: "Passwort für Basic-Auth bei Loki."
+  loki_bearer_token:
+    name: "Loki Bearer-Token"
+    description: "Bearer-Token für Loki (nicht mit Basic Auth)."
+  loki_cafile:
+    name: "Loki-CA-Zertifikat"
+    description: "Pfad zur CA-Zertifikatsdatei für Loki."
+  loki_certfile:
+    name: "Loki-Client-Zertifikat"
+    description: "Pfad zum mTLS-Client-Zertifikat für Loki."
+  loki_keyfile:
+    name: "Loki-Client-Schlüssel"
+    description: "Pfad zum privaten mTLS-Client-Schlüssel für Loki."
+  loki_insecure_skip_verify:
+    name: "Loki TLS-Prüfung überspringen"
+    description: "Serverzertifikat nicht prüfen (Standard: false)."
+
+  tempo_endpoint:
+    name: "Tempo-Endpunkt"
+    description: "OTLP-Endpunkt für Grafana Tempo. Leer deaktiviert Tempo."
+  tempo_protocol:
+    name: "Tempo-Protokoll"
+    description: "Protokoll: otlp (gRPC) oder https (Standard: otlp)."
+  tempo_username:
+    name: "Tempo-Benutzername"
+    description: "Benutzername für Basic-Auth bei Tempo."
+  tempo_password:
+    name: "Tempo-Passwort"
+    description: "Passwort für Basic-Auth bei Tempo."
+  tempo_bearer_token:
+    name: "Tempo-Exporter Bearer-Token"
+    description: "Bearer-Token für Tempo (nicht mit Basic Auth)."
+  tempo_cafile:
+    name: "Tempo-CA-Zertifikat"
+    description: "Pfad zur CA-Zertifikatsdatei für Tempo."
+  tempo_certfile:
+    name: "Tempo-Client-Zertifikat"
+    description: "Pfad zum mTLS-Client-Zertifikat für Tempo."
+  tempo_keyfile:
+    name: "Tempo-Client-Schlüssel"
+    description: "Pfad zum privaten mTLS-Client-Schlüssel für Tempo."
+  tempo_receiver_htpasswd:
+    name: "Tempo-Receiver htpasswd"
+    description: "htpasswd-Inhalt (mit mTLS, nicht mit Bearer-Token)."
+  tempo_receiver_bearer_token:
+    name: "Tempo-Receiver Bearer-Token"
+    description: "OTLP-Bearer-Token (mit mTLS, nicht mit htpasswd)."
+  tempo_receiver_cafile:
+    name: "Tempo Receiver Client-CA (mTLS)"
+    description: "Client-CA für mTLS. Erfordert Server-Cert und -Key."
+  tempo_receiver_certfile:
+    name: "Tempo Receiver Server-Zertifikat"
+    description: "Pfad zum TLS-Server-Zertifikat für den OTLP-Receiver."
+  tempo_receiver_keyfile:
+    name: "Tempo Receiver Server-Key"
+    description: "TLS-Server-Key (Pflicht mit tempo_receiver_certfile)."
+  tempo_insecure:
+    name: "Tempo unverschlüsselt"
+    description: "Deaktiviert TLS für den Tempo-Exporter (Standard: false)."
+  tempo_insecure_skip_verify:
+    name: "Tempo TLS-Prüfung überspringen"
+    description: "Serverzertifikat nicht prüfen (Standard: false)."
