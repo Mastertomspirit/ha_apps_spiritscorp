@@ -12,13 +12,9 @@
 [![README - Deutsch](https://img.shields.io/badge/README-Deutsch_🇩🇪-red?style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/mimir/README_de.md)
 <-----------------------------------> [![README - English](https://img.shields.io/badge/English_🇬🇧-README-grey?labelColor=blue&style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/mimir/README.md)
 
+[![Grafana Alloy Banner](logo.png)](https://grafana.com/oss/alloy/)
+
 # Home Assistant App: Grafana Alloy
-
-<p align="center">
-  <img src="logo.png" alt="Grafana Alloy" width="250" />
-</p>
-
-<br>
 
 **Grafana Alloy** is an OpenTelemetry-compatible collector distribution for metrics, logs, and traces. This Home Assistant App packages pre-configured pipelines for Home Assistant and host telemetry in a compact multi-architecture container built on Debian Trixie.
 
@@ -83,7 +79,7 @@ Part of the **SpiritScorp Home Assistant Apps** repository: [ha_apps_spiritscorp
 2. **Install the app**: Search for **Grafana Alloy** in the App Store and select *Install*.
 3. **Configure at least one backend**: Open the *Configuration* tab and set `mimir_endpoint`, `loki_endpoint`, and/or `tempo_endpoint` along with optional credentials, `tenant_id`, and TLS certificate paths.
 4. **Start & open the UI**: Start the app and open it from the Home Assistant sidebar.
-5. **Full documentation**: All 41 options, authentication combinations, pipeline details, certificate examples, and paths are documented in **[DOCS.md](DOCS.md)**.
+5. **Full documentation**: All 41 options, authentication combinations, pipeline details, certificate examples, and paths are documented in **[Github DOCS.md](https://github.com/mastertomspirit/ha_apps_spiritscorp/alloy/DOCS.md)**.
 
 ---
 
@@ -98,4 +94,4 @@ All product names, logos, and brands—including *Grafana*, *Grafana Alloy*, *Gr
 ## 📄 License
 
 This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
-See [LICENSE](../LICENSE) for details.
+See [LICENSE](https://www.gnu.org/licenses/gpl-3.0) for details.

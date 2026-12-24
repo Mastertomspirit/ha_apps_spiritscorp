@@ -12,13 +12,9 @@
 [![README - Deutsch](https://img.shields.io/badge/README-Deutsch_🇩🇪-blue?style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/alloy/README_de.md)
 <-----------------------------------> [![README - English](https://img.shields.io/badge/English_🇬🇧-README-grey?labelColor=red&style=plastic)](https://github.com/Mastertomspirit/ha_apps_spiritscorp/blob/main/alloy/README.md)
 
+[![Grafana Alloy Banner](logo.png)](https://grafana.com/oss/alloy/)
+
 # Home Assistant App: Grafana Alloy
-
-<p align="center">
-  <img src="logo.png" alt="Grafana Alloy" width="250" />
-</p>
-
-<br>
 
 **Grafana Alloy** ist eine OpenTelemetry-kompatible Collector-Distribution für Metriken, Logs und Traces. Diese Home Assistant App bündelt vorkonfigurierte Pipelines für System- und Home-Assistant-Telemetrie in einem schlanken Multi-Architektur-Container auf Basis von Debian Trixie.
 
@@ -84,7 +80,7 @@ Bereitgestellt im Repository **SpiritScorp Home Assistant Apps**: [ha_apps_spiri
 2. **App installieren**: Suche im App Store nach **Grafana Alloy** und klicke auf *Installieren*.
 3. **Mindestens einen Endpunkt konfigurieren**: Hinterlege im Tab *Konfiguration* `mimir_endpoint`, `loki_endpoint` und/oder `tempo_endpoint` samt optionaler Authentifizierung, `tenant_id` und TLS-Zertifikaten.
 4. **App starten & Weboberfläche öffnen**: Starte die App und rufe die Oberfläche über den Seitenleisten-Eintrag in Home Assistant auf.
-5. **Ausführliche Dokumentation**: Alle 41 Parameter, Authentifizierungs-Kombinationen, Pipeline-Details, Zertifikatsbeispiele und Pfade findest du in **[DOCS_de.md](DOCS_de.md)**.
+5. **Ausführliche Dokumentation**: Alle 41 Parameter, Authentifizierungs-Kombinationen, Pipeline-Details, Zertifikatsbeispiele und Pfade findest du in **[Github DOCS_de.md](https://github.com/mastertomspirit/ha_apps_spiritscorp/alloy/DOCS_de.md)**.
 
 ---
 
@@ -99,4 +95,4 @@ Alle genannten Marken- und Produktnamen – insbesondere *Grafana*, *Grafana All
 ## 📄 Lizenz
 
 Dieses Projekt steht unter der **GNU General Public License v3.0 (GPL-3.0)**.
-Weitere Informationen siehe [LICENSE](../LICENSE).
+Weitere Details siehe [LICENSE](https://www.gnu.org/licenses/gpl-3.0).
