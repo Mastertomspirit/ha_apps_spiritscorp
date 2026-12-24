@@ -1,3 +1,12 @@
+## [0.9.1] - 2026-12-24
+
+### Changed
+- Upgraded Grafana Mimir core component from `3.2.5` to `3.2.7`.
+- Enhanced dependency management by adding renovate as second dependency tool and pinnin base image for faster updates.
+
+### Added
+- Added description for network port `9009/tcp`.
+
 ## [0.9.0] - 2026-11-17
 
 ### Added
@@ -26,6 +35,7 @@
 ### Added
 - Initial release of the Grafana Mimir Home Assistant App.
 
+[0.9.1]: https://github.com/mastertomspirit/ha_apps_spiritscorp/compare/mimir-v0.9.0...mimir-v0.9.1
 [0.9.0]: https://github.com/mastertomspirit/ha_apps_spiritscorp/compare/mimir-v0.8.4...mimir-v0.9.0
 [0.8.4]: https://github.com/mastertomspirit/ha_apps_spiritscorp/compare/mimir-v0.8.3...mimir-v0.8.4
 [0.8.3]: https://github.com/mastertomspirit/ha_apps_spiritscorp/compare/mimir-v0.8.2...mimir-v0.8.3
