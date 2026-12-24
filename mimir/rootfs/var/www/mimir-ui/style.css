@@ -1,6 +1,14 @@
+/*
+ * Copyright (C) 2026 TheSpirit@Spiritscorp
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ */
+
 /* =====================================================================
  * Grafana Mimir - Home Assistant Ingress Stylesheet (style.css)
- * ===================================================================== */
+ * =====================================================================
+ */
 :root {
   --bg-base: #0b0f19;
   --bg-surface: #131d2e;

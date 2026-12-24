@@ -1,10 +1,11 @@
-FROM ghcr.io/home-assistant/base:latest
+FROM ghcr.io/home-assistant/base:3.24-2026.11.1
 
 # Automatically injected by the Home Assistant Builder
 ARG BUILD_ARCH
 ARG BUILD_VERSION
 
-ARG MIMIR_VERSION="3.2.5"
+# renovate: datasource=github-releases depName=grafana/mimir
+ARG MIMIR_VERSION="3.2.7"
 
 # Explicit assignment to retain environment variables at container runtime
 ENV BUILD_ARCH=${BUILD_ARCH}
@@ -29,9 +30,7 @@ RUN apk add --no-cache \
         curl \
         jq \
         ca-certificates \
-        tzdata \
         nginx \
-        openssl \
         libcap && \
     case "${BUILD_ARCH}" in \
         "amd64")   MIMIR_ARCH="amd64" ;; \
