@@ -5,7 +5,7 @@ updates:
   # Maintain GitHub Actions dependencies
   - package-ecosystem: "github-actions"
     directory: "/"
-    target-branch: "main"
+    target-branch: "dev"
     schedule:
       interval: "daily"
     reviewers:
@@ -20,16 +20,17 @@ updates:
 
   # Maintain Docker base image updates (Home Assistant Base)
   - package-ecosystem: "docker"
-    directory: "/mimir"
-    target-branch: "main"
+    directories:
+      - "/alloy"
+      - "/mimir"
+    target-branch: "dev"
     schedule:
       interval: "daily"
     reviewers:
       - "mastertomspirit"
     labels:
       - "dependencies"
-      - "docker"
     commit-message:
-      prefix: "docker"
+      prefix: "deps"
       include: "scope"
     open-pull-requests-limit: 5
