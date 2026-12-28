@@ -1,7 +1,7 @@
 ## [0.9.2] - 2026-12-28
 
-## Added
-- update dependencies
+### Added
+- Update dependencies
 
 ## [0.9.1] - 2026-12-24
 
