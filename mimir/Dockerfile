@@ -31,6 +31,7 @@ RUN apk add --no-cache \
         jq \
         ca-certificates \
         nginx \
+	openssl  \
         libcap && \
     case "${BUILD_ARCH}" in \
         "amd64")   MIMIR_ARCH="amd64" ;; \
