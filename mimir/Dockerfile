@@ -1,4 +1,4 @@
-FROM ghcr.io/home-assistant/base:3.24-2026.11.1
+FROM ghcr.io/home-assistant/base:3.24-2026.12.0
 
 # Automatically injected by the Home Assistant Builder
 ARG BUILD_ARCH
